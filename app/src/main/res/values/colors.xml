@@ -1,0 +1,23 @@
+<resources>
+    <!-- Brand palette -->
+    <color name="primary">#4F6EF7</color>           <!-- Indigo-blue -->
+    <color name="primaryDark">#3451D1</color>
+    <color name="primaryVariant">#7B97FF</color>
+
+    <!-- Backgrounds -->
+    <color name="background">#F2F4FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="scrim">#99000000</color>            <!-- 60% black for share-sheet dim -->
+
+    <!-- Text -->
+    <color name="textPrimary">#1A1C2E</color>
+    <color name="textSecondary">#6B7280</color>
+
+    <!-- Status -->
+    <color name="error">#E53935</color>
+    <color name="success">#43A047</color>
+
+    <!-- Utility -->
+    <color name="folderRowBackground">#F8F9FF</color>
+    <color name="pillHandle">#D1D5DB</color>
+</resources>

@@ -1,0 +1,33 @@
+<resources>
+
+    <!-- ── Main app theme ──────────────────────────────────────────────── -->
+    <style name="Theme.FastShare" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primaryDark</item>
+        <item name="colorAccent">@color/primaryVariant</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/primaryDark</item>
+    </style>
+
+    <!-- ── Share-sheet transparent overlay theme ──────────────────────── -->
+    <!--
+         Makes the Activity window transparent so only the bottom-sheet
+         card is visible floating over the caller app.
+    -->
+    <style name="Theme.FastShare.ShareSheet" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primaryDark</item>
+        <item name="colorAccent">@color/primaryVariant</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@style/Animation.FastShare.SlideUp</item>
+    </style>
+
+    <!-- Slide-up enter / slide-down exit for the share sheet -->
+    <style name="Animation.FastShare.SlideUp" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_up</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_down</item>
+    </style>
+
+</resources>

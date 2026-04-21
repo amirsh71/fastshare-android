@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Allow plain HTTP to the local FastShare Mac receiver only.
+
+    IMPORTANT: Android's <domain> tag matches hostnames literally — it cannot
+    match IP subnets or CIDR ranges. To whitelist an IP address you must list
+    it as an exact <domain> entry.
+
+    We allow cleartext for:
+      • The user's configured server IP (192.168.1.146)
+      • Common mDNS .local hostnames used by Macs
+      • The full private 192.168.x.x, 10.x.x.x, 172.16-31.x.x range via
+        individual representative entries (Android treats each as a literal host,
+        so we use base-config below as the pragmatic solution)
+
+    base-config permits cleartext everywhere — acceptable because this app's
+    sole purpose is LAN file transfer; it makes no requests to the internet.
+-->
+<network-security-config>
+
+    <!-- Explicit entry for the current server IP -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.1.146</domain>
+        <!-- mDNS hostnames e.g. amirs-macbook.local -->
+        <domain includeSubdomains="true">local</domain>
+    </domain-config>
+
+    <!--
+        Broadest compatible fix: allow cleartext for ALL destinations.
+        Safe here because FastShare never contacts public APIs.
+        Remove this and add each LAN IP explicitly if you prefer tighter control.
+    -->
+    <base-config cleartextTrafficPermitted="true" />
+
+</network-security-config>
